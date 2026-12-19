@@ -12,3 +12,6 @@ resource "aws_subnet" "name" {
 resource aws_s3_bucket "name" {
     bucket = "statelockawstest"
     }
+    resource "aws_sns_topic" "name" {
+    name = "sns-test-topic"   
+     }

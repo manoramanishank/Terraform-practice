@@ -1,14 +1,16 @@
 
-output "primary_db_endpoint" {
-  description = "Primary RDS endpoint"
-  value       = aws_db_instance.primary.endpoint
+output "db_endpoint" {
+  description = "Private MySQL endpoint for the Day 7 RDS instance."
+  value       = aws_db_instance.day_7.address
 }
 
-output "replica_db_endpoint" {
-  description = "Read Replica endpoint"
-  value       = aws_db_instance.replica.endpoint
+output "replica_endpoint" {
+  description = "Private MySQL endpoint for the Day 7 read replica."
+  value       = aws_db_instance.day_7_replica.address
 }
 
-output "primary_db_arn" {
-  value = aws_db_instance.primary.arn
+output "replica_arn" {
+  description = "ARN of the Day 7 read replica."
+  value       = aws_db_instance.day_7_replica.arn
 }
+

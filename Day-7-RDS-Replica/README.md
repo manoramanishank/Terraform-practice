@@ -1,15 +1,16 @@
 # Day 7: Amazon RDS
 
-This practice configuration creates a private MySQL RDS instance in the
-selected VPC in `us-east-1`. Its security group has no inbound rules, so
-clients cannot connect until access is explicitly configured. The master
-password is managed in AWS Secrets Manager; the secret ARN is a Terraform
-output.
+This Terraform configuration manages a private MySQL 8.4 primary and a
+same-region read replica in the default VPC in `us-east-1`. The default VPC
+must have subnets in at least two Availability Zones. The security group has
+no inbound rules, so neither database is reachable until access is explicitly
+configured.
 
-RDS, storage, backups, and Secrets Manager can incur charges. This exercise
-uses local Terraform state; keep the state file secure and do not commit it.
+The primary and replica endpoints are available as Terraform outputs. Replica
+instances add ongoing RDS and storage charges. Keep local Terraform state
+secure and do not commit it.
 
 Run `terraform init`, `terraform plan`, and `terraform apply` from this
 directory using the intended AWS credentials. Use `terraform destroy` when
-finished. This practice instance has no deletion protection and is deleted
-without a final snapshot; destroying it permanently deletes its data.
+finished. These instances have no deletion protection and are deleted without
+a final snapshot; destroying them permanently deletes their data.

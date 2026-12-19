@@ -9,12 +9,13 @@ resource "aws_subnet" "name" {
     vpc_id = aws_vpc.name.id
     cidr_block = "10.0.0.0/24"
 }
-resource aws_s3_bucket "name" {
-    bucket = "statelockawstest"
-    }
-    resource "aws_sns_topic" "name" {
+resource "aws_subnet" "name1" {
+    vpc_id = aws_vpc.name.id
+    cidr_block = "10.0.1.0/24"
+}
+resource "aws_sns_topic" "name" {
     name = "sns-test-topic"   
-     }
+}
 resource aws_instance "name" {
     ami = "ami-00696a5fb98faa19a"       
     instance_type = "t2.micro"

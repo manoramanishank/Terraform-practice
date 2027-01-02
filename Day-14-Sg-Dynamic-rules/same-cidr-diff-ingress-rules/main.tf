@@ -1,11 +1,9 @@
 
-
-
 ### common cidr different ports 
 resource "aws_security_group" "example" {
   name        = "example-sg"
   description = "Example security group"
-  vpc_id      = "vpc-0c09a812993212d02" # Replace with your VPC ID
+  vpc_id      = "vpc-057e10b9af16fb1e8" # Replace with your VPC ID
 
   ingress = [
     
@@ -37,7 +35,3 @@ resource "aws_security_group" "example" {
   }
 ]
 }
-
-## example-2 Keep port as constent and pass multiple CIDR
-
-## example-3 Keep individual port for individual CIDR

@@ -1,8 +1,3 @@
-provider "aws" {
-  region = "us-east-1"
-}
-
-
 # Create the RDS instance
 resource "aws_db_instance" "mysql_rds" {
   identifier              = "my-mysql-db"
@@ -27,4 +22,7 @@ resource "null_resource" "local_sql_exec" {
   triggers = {
     always_run = timestamp()
   }
+  # triggers = {
+  #   script_hash = filemd5("dev.sh") # Rerun only if script changes
+  # }
 }
